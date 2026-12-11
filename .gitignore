@@ -1,20 +1,34 @@
-# Temporary files and generated runtime data
-/tmp/
+# Dependencies
+node_modules/
 
-# Local environment variables
-.env
-# Environment variables and secrets
+# TypeScript build output
+dist/
+src/**/*.js
+src/**/*.js.map
+src/**/*.d.ts
+src/**/*.d.ts.map
+*.tsbuildinfo
+
+# Local environment files
 .env
 .env.*
 !.env.example
 
-# YouTube OAuth tokens
-tmp/youtube-tokens.json
+# Runtime data and uploaded/generated media
+tmp/
 
-# Uploaded videos and generated clips
-tmp/uploads/
-tmp/jobs/
-tmp/jobs.json
+# Logs and temporary editor files
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
 
-# Dependencies
-node_modules/
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local project archives
+PoDo.zip

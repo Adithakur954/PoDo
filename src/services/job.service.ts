@@ -3,7 +3,7 @@ import path from "node:path";
 
 const jobFilePath = path.resolve("tmp/jobs.json");
 
-type JobStatus =
+export type JobStatus =
   | "processing"
   | "completed"
   | "partial_failed"
@@ -15,7 +15,7 @@ type ClipStatus =
   | "completed"
   | "failed";
 
-interface Job {
+export interface Job {
   jobId: string;
   status: JobStatus;
   failedAt?: number;
@@ -32,7 +32,7 @@ interface JobStore {
 
 export async function updateJobStatus(
   jobId: string,
-  status:"processing",
+  status: JobStatus,
 ): Promise<void> {
   await mkdir(path.dirname(jobFilePath), { recursive: true });
 
@@ -66,7 +66,7 @@ export async function updateJobStatus(
 
 export async function updateClipStatus(jobId:string,
   part: number,
-  status: "pending",
+  status: ClipStatus    ,
   videoId: string | null
 ):Promise<void>{
 

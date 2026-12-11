@@ -4,13 +4,20 @@ import { randomUUID } from "node:crypto";
 import { createClipPlan } from "../services/clip.service.js";
 import { downloadYouTubeVideo } from "../services/youtube.service.js";
 import { clipPlanSchema, processVideoSchema } from "../schemas/clip.schemas.js";
+import type { Job } from "../services/job.service.js";
 import {
   getVideoDuration,
   createVideoClip,
 } from "../services/video.service.js";
 
+
 import { uploadVideoToYouTube } from "../services/youtube-upload.service.js";
-import { createJob, updateClipStatus, updateJobStatus } from "../services/job.service.js";
+import {
+  createJob,
+  updateClipStatus,
+  updateJobStatus,
+  type JobStatus
+} from "../services/job.service.js";
 
 interface GeneratedClip {
   part: number;
@@ -116,13 +123,13 @@ export async function processVideoController(
       clipDuration: result.data.clipDuration,
     });
 
-     const jobClips = plan.clips.map((plan) => ({
+     const jobClips: Job["clips"] = plan.clips.map((plan) => ({
     part: plan.part,
     "status" : "pending" ,
     videoId : null
   }));
 
-  const job = {
+  const job : Job = {
      jobId,
     status: "processing",
     
@@ -197,7 +204,7 @@ export async function processVideoController(
 const completedCount = uploadedClips.length;
 const failedCount = generatedClips.length - completedCount;
 
-let finalJobStatus: string;
+let finalJobStatus: JobStatus;
 
 if (failedCount === 0) {
   finalJobStatus = "completed";
